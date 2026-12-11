@@ -1,2 +1,4 @@
 exchangelib
 openpyxl
+msal
+requests
