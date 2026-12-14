@@ -1,6 +1,6 @@
 # Как получить участников встречи Teams по названию
 
-Скрипт: [teams_meeting_participants.swift](teams_meeting_participants.swift). Находит чат встречи по названию в списке чатов Teams, открывает список участников, прокручивает его и выводит все имена. Подробности и ограничения подхода — в [TEAMS_UI_ACCESS.md](TEAMS_UI_ACCESS.md) и [TEAMS_UI_ROSTER_NOTES.md](TEAMS_UI_ROSTER_NOTES.md).
+Скрипт: [teams_meeting_participants.swift](teams/teams_meeting_participants.swift). Находит чат встречи по названию в списке чатов Teams, открывает список участников, прокручивает его и выводит все имена. Подробности и ограничения подхода — в [TEAMS_UI_ACCESS.md](TEAMS_UI_ACCESS.md) и [TEAMS_UI_ROSTER_NOTES.md](TEAMS_UI_ROSTER_NOTES.md).
 
 ## Что получится, а что нет
 
@@ -17,30 +17,30 @@
 
 Режим `AXEnhancedUserInterface` включать вручную не нужно: Teams сбрасывает его при потере фокуса, поэтому скрипт включает его сам.
 
-## Сборка
+## Запуск
+
+Из корня репозитория:
+
+```bash
+python3 -m teams.participants --list
+python3 -m teams.participants "Название встречи" > participants.txt
+```
+
+Скопируйте точное название из списка. Если оно сохранено в `TEAMS_MEETING_NAME`
+в локальном `.env`, команду можно запустить без аргумента:
+
+```bash
+python3 -m teams.participants > participants.txt
+```
+
+Имена пишутся в stdout, ход выполнения и ошибки — в stderr. Swift-скрипт
+также можно собрать и запускать напрямую:
 
 ```bash
 mkdir -p ~/bin
-swiftc teams_meeting_participants.swift -o ~/bin/teams_meeting_participants
+swiftc teams/teams_meeting_participants.swift -o ~/bin/teams_meeting_participants
+~/bin/teams_meeting_participants --list
 ```
-
-Запускать из каталога репозитория; собранный файл можно положить куда угодно.
-
-## Использование
-
-1. Посмотреть, какие чаты встреч сейчас загружены в списке слева:
-
-   ```bash
-   ~/bin/teams_meeting_participants --list
-   ```
-
-2. Взять название из этого вывода **дословно** и запустить:
-
-   ```bash
-   ~/bin/teams_meeting_participants "Точное название встречи" > participants.txt
-   ```
-
-   Имена пишутся в stdout, ход выполнения и ошибки — в stderr, поэтому перенаправление в файл сохраняет только список.
 
 Во время работы (около минуты на сотню участников) **не трогайте мышь и клавиатуру и не переключайтесь в другие окна**: скрипт прокручивает список событиями мыши и остановится, если Teams потеряет фокус.
 

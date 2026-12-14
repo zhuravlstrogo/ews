@@ -224,3 +224,14 @@ __marimo__/
 
 # Teams
 .teams_token_cache.json
+
+# Local configuration and exports
+.env.*
+!.env.example
+*.env
+.env/
+.DS_Store
+/teams_meeting_participants
+/teams/teams_meeting_participants
+participants.txt
+/exports/

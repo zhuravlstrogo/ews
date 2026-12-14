@@ -8,8 +8,8 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
-import teams_check as cli
-import teams_mail as teams
+from teams import chats as teams
+from teams import check as cli
 
 
 def message(day, **extra):

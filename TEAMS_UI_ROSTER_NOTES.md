@@ -1,6 +1,6 @@
 # Как устроен сбор участников чата встречи
 
-Сценарий запуска и требования описаны в [TEAMS_MEETING_PARTICIPANTS.md](TEAMS_MEETING_PARTICIPANTS.md). Реализация находится в [Swift-скрипте](teams_meeting_participants.swift).
+Сценарий запуска и требования описаны в [TEAMS_MEETING_PARTICIPANTS.md](TEAMS_MEETING_PARTICIPANTS.md). Реализация находится в [Swift-скрипте](teams/teams_meeting_participants.swift).
 
 ## Поиск чата и списка участников
 

@@ -95,7 +95,7 @@ consent само по себе. Но политика организации м�
 
 ## Вариант 3. Официальный PowerShell SDK — скрипт без собственного Client ID
 
-В репозитории есть **`teams_read.ps1`**. Он использует штатное приложение
+В репозитории есть **`teams/teams_read.ps1`**. Он использует штатное приложение
 Microsoft Graph PowerShell SDK: собственный `TEAMS_CLIENT_ID` не нужен.
 Запрашивает только `User.Read` и `Chat.Read` и выполняет только GET-запросы.
 
@@ -145,8 +145,8 @@ python3 teams_check.py --backend powershell --login-hint 'user@example.invalid' 
 Или запустить непосредственно:
 
 ```powershell
-pwsh -NoProfile -File ./teams_read.ps1 -LoginHint 'user@example.invalid'
-pwsh -NoProfile -File ./teams_read.ps1 -ChatId 'ID_ЧАТА' -Json
+pwsh -NoProfile -File ./teams/teams_read.ps1 -LoginHint 'user@example.invalid'
+pwsh -NoProfile -File ./teams/teams_read.ps1 -ChatId 'ID_ЧАТА' -Json
 ```
 
 Скрипт проверяет все страницы списка чатов и находит самое новое неудалённое обычное
