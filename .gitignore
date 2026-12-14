@@ -235,3 +235,6 @@ __marimo__/
 /teams/teams_meeting_participants
 participants.txt
 /exports/
+
+# Local Markdown files
+*.[mM][dD]
